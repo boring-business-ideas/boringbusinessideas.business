@@ -1,0 +1,50 @@
+---
+import Face from '../components/Face.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  {description && <meta name="description" content={description}>}
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#e5e5e5">
+  {!noindex && (
+    <>
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="Boring Business Ideas">
+      <meta property="og:title" content={title}>
+      {description && <meta property="og:description" content={description}>}
+      <meta property="og:url" content={canonical}>
+      <meta property="og:image" content={new URL('/og.png', Astro.site)}>
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="A round face with dot eyes and a flat mouth, and the words Boring Business Ideas">
+      <meta name="twitter:card" content="summary_large_image">
+    </>
+  )}
+  <link rel="stylesheet" href="/styles.css">
+  <script is:inline src="/blink.js" defer></script>
+</head>
+<body>
+  <main>
+    <Face />
+    <slot />
+  </main>
+  <footer>&copy; <span id="year">{year}</span> Boring Business Ideas &amp; Co LLC</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+html { height: 100%; }
+body {
+  background: #e5e5e5;
+  color: #000;
+  font: 1.0625rem/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  padding: 2rem 2rem 1.5rem;
+}
+main { text-align: center; }
+.logo {
+  /* Shrinks on short screens too, so the name stays in view on a phone held sideways. */
+  width: min(280px, 60vw, 42svh);
+  height: auto;
+  display: block;
+  margin: 0 auto 2rem;
+  cursor: pointer;
+}
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 70ms ease-in;
+}
+.blink .eye { transform: scaleY(0.08); }
+h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.25rem;
+}
+p { margin: 0; }
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.5rem;
+}
+.links a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  white-space: nowrap;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 3px; }
+a:focus-visible { outline: 3px solid #000; outline-offset: 3px; border-radius: 2px; }
+footer { margin-top: 2.5rem; font-size: 0.8rem; opacity: 0.6; text-align: center; }
