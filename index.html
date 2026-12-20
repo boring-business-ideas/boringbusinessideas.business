@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boring Business Ideas &amp; Co</title>
+  <meta name="description" content="Boring Business Ideas &amp; Co LLC.">
+  <link rel="canonical" href="https://boringbusinessideas.business/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #e5e5e5;
+      color: #000;
+      font: 17px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      justify-items: center;
+      align-items: center;
+      padding: 2rem 2rem 1.5rem;
+    }
+    main { text-align: center; }
+    .logo {
+      width: min(280px, 60vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 2rem;
+      cursor: pointer;
+    }
+    .eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 70ms ease-in;
+    }
+    .blink .eye { transform: scaleY(0.08); }
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.25rem;
+    }
+    p { margin: 0; }
+    a {
+      color: inherit;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration-thickness: 3px; }
+    a:focus-visible { outline: 3px solid #000; outline-offset: 3px; border-radius: 2px; }
+    footer { margin-top: 2.5rem; font-size: 0.8rem; opacity: 0.6; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="logo" id="logo" viewBox="0 0 280.017 280.017" fill="none" role="img" aria-label="A round face with a flat mouth">
+      <circle class="eye" cx="51.8106" cy="126.263" r="29.3987" fill="#000"/>
+      <circle class="eye" cx="207.451" cy="126.263" r="29.3987" fill="#000"/>
+      <line x1="43.6854" y1="198.646" x2="220.113" y2="198.646" stroke-width="12" stroke-linecap="round" stroke="#000"/>
+      <circle cx="140.008" cy="140.008" r="134.008" stroke-width="12" stroke="#000"/>
+    </svg>
+    <h1>Boring Business Ideas</h1>
+    <p>
+      <a href="https://helenvholmes.com">Helen V. Holmes</a>
+      &nbsp;·&nbsp;
+      <a href="https://quitthesecondshift.com">Quit the Second Shift</a>
+    </p>
+  </main>
+  <footer>&copy; <span id="year">2026</span> Boring Business Ideas &amp; Co LLC</footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const logo = document.getElementById('logo');
+    const blink = () => {
+      logo.classList.add('blink');
+      setTimeout(() => logo.classList.remove('blink'), 130);
+    };
+    logo.addEventListener('click', blink);
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const schedule = () => {
+        setTimeout(() => {
+          blink();
+          // Now and then, a double blink.
+          if (Math.random() < 0.2) setTimeout(blink, 260);
+          schedule();
+        }, 2500 + Math.random() * 4500);
+      };
+      schedule();
+    }
+  </script>
+</body>
+</html>
