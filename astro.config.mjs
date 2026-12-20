@@ -8,6 +8,7 @@ export default defineConfig({
   // `export const prerender = false` (see src/pages/api/health.ts).
   output: 'static',
   adapter: vercel(),
+  devToolbar: { enabled: false },
   build: {
     // The Content-Security-Policy in vercel.json allows no inline styles.
     inlineStylesheets: 'never',
